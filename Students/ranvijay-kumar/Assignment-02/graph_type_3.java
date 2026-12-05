@@ -1,21 +1,20 @@
-// Type: Directed + Unweighted + Acyclic
-// Explanation: Edges have directions and no weights. No directed cycle exists.
-// Example: build dependencies where one task depends on another.
+// Type: Directed + Unweighted + Cyclic
+// Explanation: Edges have directions but no weights. A directed cycle exists:
+// A -> B -> C -> A.
 import java.util.*;
 
-public class UnweightedDAG {
+class UnweightedDirectedCyclic {
     public static void main(String[] args) {
-        int vertices = 4;
+        int vertices = 3;
         List<List<Integer>> graph = new ArrayList<>();
 
         for (int i = 0; i < vertices; i++) graph.add(new ArrayList<>());
 
         graph.get(0).add(1); // A -> B
-        graph.get(0).add(2); // A -> C
-        graph.get(1).add(3); // B -> D
-        graph.get(2).add(3); // C -> D
+        graph.get(1).add(2); // B -> C
+        graph.get(2).add(0); // C -> A (cycle)
 
-        String[] name = {"A", "B", "C", "D"};
+        String[] name = {"A", "B", "C"};
         for (int i = 0; i < vertices; i++) {
             for (int neighbor : graph.get(i)) {
                 System.out.println(name[i] + " -> " + name[neighbor]);

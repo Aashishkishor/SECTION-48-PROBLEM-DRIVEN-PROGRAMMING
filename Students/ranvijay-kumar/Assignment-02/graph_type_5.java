@@ -3,7 +3,7 @@
 // A cycle exists: A -- B -- C -- A. Example: a road network.
 import java.util.*;
 
-public class WeightedUndirectedCyclic {
+class WeightedUndirectedCyclic {
     static class Edge {
         int to, weight;
         Edge(int to, int weight) {

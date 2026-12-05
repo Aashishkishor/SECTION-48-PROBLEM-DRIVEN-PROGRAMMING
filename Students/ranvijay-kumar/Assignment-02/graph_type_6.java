@@ -3,7 +3,7 @@
 // This connected example is a weighted tree (a tree is connected and acyclic).
 import java.util.*;
 
-public class WeightedUndirectedAcyclic {
+class WeightedUndirectedAcyclic {
     static class Edge {
         int to, weight;
         Edge(int to, int weight) {
