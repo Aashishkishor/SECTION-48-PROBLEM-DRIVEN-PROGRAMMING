@@ -4,10 +4,10 @@ Generated automatically from tracked assignment files on `main`. A submission is
 
 - **Total students:** 44
 - **Total assignments:** 4
-- **Total submitted assignments:** 118
+- **Total submitted assignments:** 119
 - **Total in-progress assignments:** 7
-- **Total pending assignments:** 51
-- **Overall submission percentage:** 67.0%
+- **Total pending assignments:** 50
+- **Overall submission percentage:** 67.6%
 
 | Student Name | GitHub Username | Assignment-01<br>CSES Dice Combinations and Removing Digits - 6 implementations<br>Required files: 6<br>Due: 2026-12-05 | Assignment-02<br>8 graph type examples<br>Required files: 8<br>Due: 2026-12-05 | Assignment-03<br>Island and connected-component traversals<br>Required files: 4<br>Due: 2026-12-05 | Assignment-04<br>BFS and DFS grid traversals<br>Required files: 4<br>Due: 2026-12-05 |
 | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Generated automatically from tracked assignment files on `main`. A submission is
 | Sanad Shakya | Sanad-shakya | Submitted<br>7/6 files<br>Completed: 2026-12-05 16:58:20+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-05 17:41:48+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 17:41:23+05:30 | Pending<br>0/4 files |
 | Aman Patel | OG-SCARCE | Submitted<br>6/6 files<br>Completed: 2026-11-29 11:03:47+05:30 | Submitted<br>8/8 files<br>Completed: 2026-11-29 11:04:09+05:30 | Submitted<br>4/4 files<br>Completed: 2026-11-29 11:04:31+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-03 07:48:31+05:30 |
 | Piyush Sharma | piyush-4-10 | Pending<br>0/6 files | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
-| Rajan Kumar Yadav | Rajanku890 | Submitted<br>6/6 files<br>Completed: 2026-12-02 11:49:29+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-05 20:26:48+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 20:26:48+05:30 | Pending<br>0/4 files |
+| Rajan Kumar Yadav | Rajanku890 | Submitted<br>6/6 files<br>Completed: 2026-12-02 11:49:29+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-05 20:26:48+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 20:26:48+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 22:20:54+05:30 |
 | Pragati Rungta | Pragati-Rungta | Submitted<br>6/6 files<br>Completed: 2026-12-05 15:59:26+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-05 16:00:19+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 16:01:21+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 16:02:23+05:30 |
 | Aman Prajapati | alphred-x | Submitted<br>6/6 files<br>Completed: 2026-12-03 10:14:57+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-03 10:14:57+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-03 10:14:57+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 20:26:24+05:30 |
 | Shamik Shoeb | Shamik-DedSec | Submitted<br>6/6 files<br>Completed: 2026-12-02 11:47:04+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-02 11:47:04+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-02 11:47:04+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-03 07:43:54+05:30 |
