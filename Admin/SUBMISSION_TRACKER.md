@@ -5,8 +5,8 @@ Generated automatically from tracked assignment files on `main`. A submission is
 - **Total students:** 44
 - **Total assignments:** 4
 - **Total submitted assignments:** 107
-- **Total in-progress assignments:** 6
-- **Total pending assignments:** 63
+- **Total in-progress assignments:** 7
+- **Total pending assignments:** 62
 - **Overall submission percentage:** 60.8%
 
 | Student Name | GitHub Username | Assignment-01<br>CSES Dice Combinations and Removing Digits - 6 implementations<br>Required files: 6<br>Due: 2026-12-05 | Assignment-02<br>8 graph type examples<br>Required files: 8<br>Due: 2026-12-05 | Assignment-03<br>Island and connected-component traversals<br>Required files: 4<br>Due: 2026-12-05 | Assignment-04<br>BFS and DFS grid traversals<br>Required files: 4<br>Due: 2026-12-05 |
@@ -54,6 +54,6 @@ Generated automatically from tracked assignment files on `main`. A submission is
 | Lavish | — | Pending<br>0/6 files | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
 | Avishek Chaudhary | Avishekchaudhary01 | In progress<br>3/6 files<br>First file: 2026-12-01 22:27:07+05:30 | In progress<br>5/8 files<br>First file: 2026-12-03 10:19:32+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-03 10:19:32+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-03 10:19:32+05:30 |
 | Shikhar Katiyar | shikhar-katiyar | Pending<br>0/6 files | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
-| Abhishek Patel | Abhishekpt06 | Pending<br>0/6 files | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
+| Abhishek Patel | Abhishekpt06 | In progress<br>1/6 files<br>First file: 2026-12-05 21:12:14+05:30 | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
 
 File counts include non-empty regular files currently on `main`; `.gitkeep` files are excluded. The exact timestamp is the first-parent `main` commit committer time, including its timezone offset. Complete assignments show when the required file count was reached; partial assignments show their first-file time. **Late** means the required file count was reached after the configured deadline, using Asia/Kolkata time. Late submissions count as submitted.
