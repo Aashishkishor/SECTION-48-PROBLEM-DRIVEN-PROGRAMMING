@@ -4,10 +4,10 @@ Generated automatically from tracked assignment files on `main`. A submission is
 
 - **Total students:** 44
 - **Total assignments:** 4
-- **Total submitted assignments:** 105
+- **Total submitted assignments:** 107
 - **Total in-progress assignments:** 6
-- **Total pending assignments:** 65
-- **Overall submission percentage:** 59.7%
+- **Total pending assignments:** 63
+- **Overall submission percentage:** 60.8%
 
 | Student Name | GitHub Username | Assignment-01<br>CSES Dice Combinations and Removing Digits - 6 implementations<br>Required files: 6<br>Due: 2026-12-05 | Assignment-02<br>8 graph type examples<br>Required files: 8<br>Due: 2026-12-05 | Assignment-03<br>Island and connected-component traversals<br>Required files: 4<br>Due: 2026-12-05 | Assignment-04<br>BFS and DFS grid traversals<br>Required files: 4<br>Due: 2026-12-05 |
 | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Generated automatically from tracked assignment files on `main`. A submission is
 | Shivam Kashyap | kshivam193 | Submitted<br>6/6 files<br>Completed: 2026-11-30 10:08:08+05:30 | Submitted<br>8/8 files<br>Completed: 2026-11-30 10:08:08+05:30 | Submitted<br>4/4 files<br>Completed: 2026-11-30 10:08:08+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-02 21:51:19+05:30 |
 | Arvind Kumar | aarvnd | Submitted<br>6/6 files<br>Completed: 2026-11-30 12:03:15+05:30 | Submitted<br>8/8 files<br>Completed: 2026-11-30 12:03:44+05:30 | Submitted<br>4/4 files<br>Completed: 2026-11-30 12:04:50+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-02 11:45:56+05:30 |
 | Ram Dixit | ramdixit392-alt | Submitted<br>6/6 files<br>Completed: 2026-12-05 10:35:27+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-03 23:28:27+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-03 23:28:27+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-03 23:28:27+05:30 |
-| Utkarsh Pandey | utkarshSCSE | Pending<br>0/6 files | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
+| Utkarsh Pandey | utkarshSCSE | Pending<br>0/6 files | Pending<br>0/8 files | Submitted<br>4/4 files<br>Completed: 2026-12-05 20:29:21+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 20:29:21+05:30 |
 | Akshat Chaturvedi | Akshat7132 | Pending<br>0/6 files | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
 | Ujjawal Gautam | Ujjawal0019 | Submitted<br>6/6 files<br>Completed: 2026-12-05 15:38:37+05:30 | Submitted<br>8/8 files<br>Completed: 2026-12-05 15:38:37+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 15:38:37+05:30 | Submitted<br>4/4 files<br>Completed: 2026-12-05 15:38:37+05:30 |
 | Kishan Pandey | kishanpandey5253 | Pending<br>0/6 files | Pending<br>0/8 files | Pending<br>0/4 files | Pending<br>0/4 files |
