@@ -5,15 +5,18 @@ import csv
 import html
 import re
 import subprocess
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 ADMIN = ROOT / "Admin"
 STUDENT_FIELDS = ("student_name", "github_username", "folder")
-ASSIGNMENT_FIELDS = ("assignment_id", "assignment_title", "deadline")
+ASSIGNMENT_FIELDS = ("assignment_id", "assignment_title", "deadline", "required_files")
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*\Z")
 SAFE_FOLDER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+DEADLINE_TIMEZONE = ZoneInfo("Asia/Kolkata")
+FILE_HISTORY = {}
 
 
 def read_csv(filename, fields):
@@ -42,9 +45,13 @@ def load_students():
                 raise ValueError(
                     f"Admin/config/students.csv:{line_number}: invalid folder {folder!r}."
                 )
-        elif not name or not username or not SAFE_FOLDER.fullmatch(folder):
+            if folder.casefold() in folders:
+                raise ValueError(f"Admin/config/students.csv:{line_number}: duplicate folder {folder!r}.")
+            folders.add(folder.casefold())
+            continue
+        elif not name or not SAFE_FOLDER.fullmatch(folder):
             raise ValueError(
-                f"Admin/config/students.csv:{line_number}: complete student name, username, and folder are required."
+                f"Admin/config/students.csv:{line_number}: student name and valid folder are required."
             )
         if folder.casefold() in folders:
             raise ValueError(f"Admin/config/students.csv:{line_number}: duplicate folder {folder!r}.")
@@ -65,11 +72,21 @@ def load_assignments():
     for line_number, row in enumerate(
         read_csv("Admin/config/assignments.csv", ASSIGNMENT_FIELDS), start=2
     ):
-        assignment_id, title, deadline = (row[field] for field in ASSIGNMENT_FIELDS)
+        assignment_id, title, deadline, required_files = (
+            row[field] for field in ASSIGNMENT_FIELDS
+        )
         if not assignment_id or not title or not SAFE_ID.fullmatch(assignment_id):
             raise ValueError(
                 f"Admin/config/assignments.csv:{line_number}: provide a title and safe assignment ID."
             )
+        try:
+            required_files = int(required_files)
+            if required_files < 1:
+                raise ValueError
+        except ValueError as error:
+            raise ValueError(
+                f"Admin/config/assignments.csv:{line_number}: required_files must be a positive integer."
+            ) from error
         if assignment_id.casefold() in identifiers:
             raise ValueError(
                 f"Admin/config/assignments.csv:{line_number}: duplicate assignment ID {assignment_id!r}."
@@ -85,7 +102,9 @@ def load_assignments():
                 raise ValueError(
                     f"Admin/config/assignments.csv:{line_number}: deadline must use YYYY-MM-DD."
                 ) from error
-        assignments.append({**row, "due_date": due_date})
+        assignments.append(
+            {**row, "due_date": due_date, "required_files": required_files}
+        )
     return assignments
 
 
@@ -95,29 +114,25 @@ def git_output(*args):
     ).stdout
 
 
-def submitted_date(folder, assignment_id, files):
-    dates = []
-    for path in files:
-        output = git_output(
-            "log",
-            "--first-parent",
-            "--diff-filter=A",
-            "--format=%cs",
-            "--reverse",
-            "--",
-            path,
-        ).decode("ascii").splitlines()
-        if output:
-            dates.append(output[0])
-    if not dates:
-        path = f"Students/{folder}/{assignment_id}"
-        output = git_output("log", "--first-parent", "-1", "--format=%cs", "--", path)
-        if output.strip():
-            return output.decode("ascii").strip()
+def file_history(path):
+    if path in FILE_HISTORY:
+        return FILE_HISTORY[path]
+    output = git_output(
+        "log",
+        "--first-parent",
+        "--diff-filter=A",
+        "--format=%H%x00%cI",
+        "--reverse",
+        "--",
+        path,
+    ).decode("ascii").splitlines()
+    if not output or "\0" not in output[0]:
         raise ValueError(
-            f"Cannot determine the main-branch submission date for {folder}/{assignment_id}."
+            f"Cannot determine when the assignment file was first added: {path}."
         )
-    return min(dates)
+    commit, timestamp = output[0].split("\0", 1)
+    FILE_HISTORY[path] = (datetime.fromisoformat(timestamp), commit)
+    return FILE_HISTORY[path]
 
 
 def markdown_cell(value):
@@ -132,6 +147,8 @@ def generate():
 
     statuses = []
     submitted_count = 0
+    in_progress_count = 0
+    pending_count = 0
     for student in students:
         student_statuses = []
         for assignment in assignments:
@@ -148,17 +165,36 @@ def generate():
                 and not (ROOT / path).is_symlink()
                 and (ROOT / path).stat().st_size > 0
             ]
-            if not files:
-                student_statuses.append(("Pending", None))
+            file_count = len(files)
+            required_files = assignment["required_files"]
+            if not file_count:
+                pending_count += 1
+                student_statuses.append(("Pending", 0, required_files, None, None))
                 continue
-            submitted_count += 1
-            submitted = submitted_date(folder, assignment_id, files)
-            late = bool(assignment["due_date"]) and date.fromisoformat(submitted) > assignment["due_date"]
-            student_statuses.append(("Late" if late else "Submitted", submitted))
+            file_timestamps = []
+            for path in files:
+                submitted_at, _ = file_history(path)
+                file_timestamps.append(submitted_at)
+            first_file_at = min(file_timestamps)
+            if file_count < required_files:
+                in_progress_count += 1
+                status = "In progress"
+                completed_at = None
+            else:
+                submitted_count += 1
+                completed_at = sorted(file_timestamps)[required_files - 1]
+                late = (
+                    bool(assignment["due_date"])
+                    and completed_at.astimezone(DEADLINE_TIMEZONE).date()
+                    > assignment["due_date"]
+                )
+                status = "Late" if late else "Submitted"
+            student_statuses.append(
+                (status, file_count, required_files, first_file_at, completed_at)
+            )
         statuses.append(student_statuses)
 
     total_assignments = len(students) * len(assignments)
-    pending_count = total_assignments - submitted_count
     percentage = submitted_count * 100 / total_assignments if total_assignments else 0
     lines = [
         "# Submission Tracker",
@@ -168,6 +204,7 @@ def generate():
         f"- **Total students:** {len(students)}",
         f"- **Total assignments:** {len(assignments)}",
         f"- **Total submitted assignments:** {submitted_count}",
+        f"- **Total in-progress assignments:** {in_progress_count}",
         f"- **Total pending assignments:** {pending_count}",
         f"- **Overall submission percentage:** {percentage:.1f}%",
         "",
@@ -178,19 +215,31 @@ def generate():
         assignment_id = markdown_cell(assignment["assignment_id"])
         deadline = assignment["deadline"]
         due = f"<br>Due: {markdown_cell(deadline)}" if deadline else ""
-        headers.append(f"{assignment_id}<br>{title}{due}")
+        required = assignment["required_files"]
+        headers.append(f"{assignment_id}<br>{title}<br>Required files: {required}{due}")
     lines.extend(["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"])
     for student, student_statuses in zip(students, statuses):
         name = markdown_cell(student["student_name"]) or "—"
         username = markdown_cell(student["github_username"]) or "—"
         cells = [name, username]
-        for status, submitted in student_statuses:
-            cells.append(f"{status}<br>{submitted}" if submitted else status)
+        for (
+            status,
+            file_count,
+            required_files,
+            first_file_at,
+            completed_at,
+        ) in student_statuses:
+            cell = f"{status}<br>{file_count}/{required_files} files"
+            if completed_at:
+                cell += f"<br>Completed: {completed_at.isoformat(sep=' ', timespec='seconds')}"
+            elif first_file_at:
+                cell += f"<br>First file: {first_file_at.isoformat(sep=' ', timespec='seconds')}"
+            cells.append(cell)
         lines.append("| " + " | ".join(cells) + " |")
     lines.extend(
         [
             "",
-            "Submission dates are the first-parent `main` commit dates when assignment files were added. **Late** means that date is after the configured deadline; late work is included in submitted totals.",
+            "File counts include non-empty regular files currently on `main`; `.gitkeep` files are excluded. The exact timestamp is the first-parent `main` commit committer time, including its timezone offset. Complete assignments show when the required file count was reached; partial assignments show their first-file time. **Late** means the required file count was reached after the configured deadline, using Asia/Kolkata time. Late submissions count as submitted.",
             "",
         ]
     )

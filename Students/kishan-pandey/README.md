@@ -3,7 +3,8 @@
 Submit your work in the matching assignment folder below. Use source-code files in your chosen programming language; replace `<ext>` in the suggested filenames with that language's extension (for example, `cpp`, `java`, or `py`). Each solution must be a separate, readable file. Include brief comments where requested. Do not submit compiled binaries or zip archives.
 
 - **Student folder:** `Students/kishan-pandey/`
-- **GitHub username:** `kishanpandey5253`
+- **GitHub ID:** [kishanpandey5253](https://github.com/kishanpandey5253)
+- **LeetCode profile:** [LeetCode](https://leetcode.com/u/kishanpandey07/)
 - **Detailed assignment brief:** [ASSIGNMENTS.md](../../Instructions/ASSIGNMENTS.md)
 - **Step-by-step submission guide:** [Student and teacher guide (PDF)](../../Instructions/Student-and-Teacher-Guide.pdf)
 
@@ -30,5 +31,16 @@ Use standalone programs that read the problem input and print the answer. In eac
 - `leetcode_number_of_provinces.<ext>` — LeetCode Number of Provinces
 - `gfg_dfs_of_graph.<ext>` — GeeksforGeeks DFS of Graph
 - `gfg_connected_components.<ext>` — GeeksforGeeks Number of Connected Components
+
+Use the required function signature for the platform, or include a standalone driver and input handling. See [ASSIGNMENTS.md](../../Instructions/ASSIGNMENTS.md) for problem links and details.
+
+## Assignment-04 — BFS and DFS grid traversals (due 2026-12-01)
+
+**Submit 4 source-code files** under `Students/kishan-pandey/Assignment-04/`, one solution for each:
+
+- `gfg_number_of_islands_bfs.<ext>` — GeeksforGeeks Find the number of islands using BFS.
+- `leetcode_flood_fill_bfs.<ext>` — LeetCode Flood Fill using BFS.
+- `leetcode_number_of_enclaves_bfs.<ext>` — LeetCode Number of Enclaves using BFS.
+- `leetcode_number_of_enclaves_dfs.<ext>` — LeetCode Number of Enclaves using DFS.
 
 Use the required function signature for the platform, or include a standalone driver and input handling. See [ASSIGNMENTS.md](../../Instructions/ASSIGNMENTS.md) for problem links and details.
